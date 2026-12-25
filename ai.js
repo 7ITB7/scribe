@@ -266,7 +266,7 @@ function renderCard() {
       <li><b>Defect Doctor.</b> The sparkle button on a photo. It rings cracks, wrinkles, flare and marks, and says the likely cause and what to change at the brake, hydroform or rolls.</li>
     </ul>
     ${keyPart}
-    <label class="fl" style="margin-top:12px"><span>Model <em>(must see pictures)</em></span><select id="aiModel"><option value="${esc(cur)}">${esc(cur)}</option>${presets}${all}</select></label>
+    <label class="fl" style="margin-top:12px"><span>Model <em>(must see pictures)</em></span><select id="aiModel">${(AI.models || []).some(m => m.id === cur) ? '' : `<option value="${esc(cur)}">${esc(cur)}</option>`}${presets}${all}</select></label>
     <div class="spendrow"><span>This month ${usd(AI.spend.usd)} · ${AI.spend.calls} request${AI.spend.calls === 1 ? '' : 's'}</span><span>${AI.cap > 0 ? 'stop at ' + usd(AI.cap) : 'no limit'}</span></div>
     <div class="spend"><i style="width:${capPct}%"></i></div>
     <div class="g2"><label class="fl"><span>Monthly limit ($)</span><input id="aiCap" type="number" min="0" step="0.5" inputmode="decimal" value="${AI.cap}"></label>

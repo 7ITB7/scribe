@@ -915,7 +915,7 @@ function renderPredict() {
   const bigR = !(p.prog > 0) || p.K < 0.6;
   const main = bigR ? `<div class="pr-main"><b>—</b><span>Radius this big mostly springs open. Use the form radius below and check with a template.</span></div>`
     : `<div class="pr-main"><b>${p.prog.toFixed(1)}°</b><span>program this to get ${want.toFixed(1)}° included<br>expect it to open ${sgn(sbDeg).replace('+', '')}</span></div>`;
-  const phTxt = p.pK ? `<strong>${G.programFor(want, p.pK).toFixed(1)}°</strong><em>from ${esc(mat)} yield and the radius. Tight air bends often spring more.</em>` : '<strong>—</strong><em>add the inside radius</em>';
+  const phTxt = p.pK ? `<strong>${G.programFor(want, p.pK).toFixed(1)}°</strong><em>from ${esc(mat)} strength and the radius. Tight air bends often spring more.</em>` : '<strong>—</strong><em>add the inside radius</em>';
   const lgTxt = p.lk ? `<strong>${G.programFor(want, p.lk.K).toFixed(1)}°</strong><em>${n} bend${n > 1 ? 's' : ''} logged${n < 3 ? ', log a few more' : ''}</em>` : '<strong>—</strong><em>no bends logged at this thickness</em>';
   const form = p.form && rad && Math.abs(p.form - rad) / rad > 0.01 ? `<p class="small">To end at R ${fmtU(rad)} ${uLbl()}, form to about <b style="color:var(--steel)">R ${fmtU(p.form)} ${uLbl()}</b>. It relaxes open after release.</p>` : '';
   out.innerHTML = main + `<div class="pr-src"><div><small>Physics</small>${phTxt}</div><div><small>Your bends</small>${lgTxt}</div></div>
